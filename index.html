@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Physics Visualizer</title>
+</head>
+<body>
+    <h1>Physics Visualizer</h1>
+    <p>Welcome to the Physics Visualizer!</p>
+    <!-- Canvas -->
+    <canvas id="physicsCanvas" width="800" height="600" style="border: 1px solid #000;">
+    </canvas>
+
+    <!-- Controls -->
+    <div id="controls">
+        <button id="startButton">Start Simulation</button>
+        <button id="pauseButton">Pause Simulation</button>
+        <button id="resetButton">Reset Simulation</button>
+        <button id="launchButton">Launch Object</button>
+    </div>
+    <div id="parameters">
+        <label for="gravity">Gravity:</label>
+        <input type="range" id="gravity" min="0" max="20" value="9.8" step="0.1">
+        <span id="gravityValue">9.8</span> m/s²
+        <label for="startVelocity">Initial Velocity:</label>
+        <input type="range" id="startVelocity" min="0" max="100" value="50" step="1">
+        <span id="startVelocityValue">50</span> m/s
+        <label for="angle">Launch Angle:</label>
+        <input type="range" id="angle" min="0" max="89" value="45" step="1">
+        <span id="angleValue">45</span> degrees
+        <label for="startHeight">Initial Height:</label>
+        <input type="range" id="startHeight" min="0" max="500" value="0" step="1">
+        <span id="startHeightValue">0</span> m
+        <label for="speed">Simulation Speed:</label>
+        <input type="range" id="speed" min="0.1" max="5" value="1" step="0.1">
+        <span id="speedValue">1</span> x
+    </div>
+    <div id="funThings">
+        <button id="toggleTrailsButton">Toggle Trails</button>
+        <button id="toggleGridButton">Toggle Grid</button>
+        <button id="toggleBackgroundButton">Toggle Background</button>
+        <label for="colorPicker">Object Color:</label>
+        <input type="color" id="colorPicker" value="#3b82f6">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
