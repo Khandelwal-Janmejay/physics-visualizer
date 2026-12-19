@@ -48,7 +48,7 @@ let currentXvelocity;
 let currentYvelocity;
 let currentXposition;
 let currentYposition;
-
+const trail = [];
 // Functions
 function updateValues() {
     gravityValue.textContent = gravity.value;
@@ -111,6 +111,7 @@ function render() {
     setBackgroundColor();
     drawGrid();
     drawCannon(0, physicsCanvas.height - startHeight.value, angle.value);
+    drawTrails();
 }
 
 
@@ -121,6 +122,7 @@ function launchObject() {
     currentYvelocity = startVelocity.value * Math.sin((angle.value * Math.PI) / 180);
     currentXposition = 75 * Math.cos((angle.value * Math.PI) / 180);
     currentYposition = physicsCanvas.height - startHeight.value - 75 * Math.sin((angle.value * Math.PI) / 180);
+    trail.length = 0;
     render();
     requestAnimationFrame(updateSimulation);
 }
@@ -141,6 +143,10 @@ function updateSimulation() {
 
     render();
     drawProjectile(currentXposition, currentYposition);
+    if (showTrails) {
+        trail.push({ x: currentXposition, y: currentYposition });
+        if (trail.length > 200) trail.shift();   // cap it so it doesn't grow forever
+    }
     requestAnimationFrame(updateSimulation);
 }
 
@@ -165,6 +171,7 @@ function resetSimulation() {
     currentYvelocity = 0;
     currentXposition = 0;
     currentYposition = physicsCanvas.height - startHeight.value;
+    trail.length = 0;
     render();
 }
 
@@ -173,3 +180,27 @@ function updateColor() {
     render();
 }
 
+// show trials of the projectile
+function toggleTrails() {
+    showTrails = !showTrails;
+}
+function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function drawTrails() {
+    if (!showTrails) return;
+    const [r, g, b] = hexToRgb(projectileColor);
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 1; i < trail.length; i++) {
+        const a = i / trail.length;      // 0 = oldest → 1 = newest
+        ctx.strokeStyle = `rgba(${r},${g},${b},${a})`;
+        ctx.beginPath();
+        ctx.moveTo(trail[i-1].x, trail[i-1].y);
+        ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.stroke();
+    }
+}
